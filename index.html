@@ -1353,19 +1353,7 @@
   });
 
   /* ── FORM ── */
-  function sendForm(e) {
-    e.preventDefault();
-    const btn = document.querySelector('.btn-send');
-    const t = T[currentLang];
-    btn.textContent = '...';
-    btn.disabled = true;
-    setTimeout(() => {
-      document.getElementById('successMsg').style.display = 'block';
-      document.getElementById('contactForm').reset();
-      btn.textContent = t.f_send;
-      btn.disabled = false;
-    }, 900);
-  }
+ 
 </script>
 </body>
 </html>
