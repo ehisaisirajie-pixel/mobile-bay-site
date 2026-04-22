@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mobile Bay AB – Phones, Laptops & Gaming Consoles</title>
+  <meta name="description" content="Mobile Bay AB – trusted supplier of brand new and used mobile phones, laptops, and gaming consoles for individuals and businesses across Europe." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:    #040A16;
+      --deep:   #060D1C;
+      --surf:   #0B1428;
+      --card:   #0F1C36;
+      --rim:    rgba(255,255,255,0.07);
+      --blue:   #155EF0;
+      --blue2:  #3478FF;
+      --cyan:   #00CFFF;
+      --white:  #EDF3FF;
+      --muted:  rgba(180,205,255,0.52);
+      --hd:     'Barlow Condensed', sans-serif;
+      --bd:     'Outfit', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--ink);
+      color: var(--white);
+      font-family: var(--bd);
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* subtle grid overlay */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(21,94,240,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(21,94,240,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ── LAYOUT ── */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 32px;
+      position: relative; z-index: 1;
+    }
+    .section-pad { padding: 110px 0; }
+
+    /* ── GLOW ── */
+    .glow {
+      position: absolute; border-radius: 50%;
+      filter: blur(110px); pointer-events: none; z-index: 0;
+    }
+
+    /* ── TYPOGRAPHY ── */
+    h1,h2,h3,h4 { font-family: var(--hd); line-height: 1.05; letter-spacing: 0.01em; }
+    .tag {
+      display: inline-block;
+      font-family: var(--hd);
+      font-size: 12px; font-weight: 700;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--cyan); margin-bottom: 14px;
+    }
+    .tag::before { content: '⬡ '; font-size: 9px; opacity: 0.7; }
+
+    /* ── TOP BAR (language + tagline) ── */
+    .topbar {
+      background: var(--surf);
+      border-bottom: 1px solid var(--rim);
+      padding: 8px 32px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.78rem; color: var(--muted);
+      position: relative; z-index: 101;
+    }
+    .topbar-left { display: flex; gap: 6px; align-items: center; }
+    .topbar-left span { color: var(--cyan); font-weight: 600; font-size: 0.75rem; }
+
+    /* Language switcher */
+    .lang-switcher { display: flex; gap: 4px; }
+    .lang-btn {
+      background: none; border: 1px solid var(--rim);
+      color: var(--muted); font-family: var(--bd);
+      font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 3px 10px; border-radius: 4px;
+      cursor: pointer; transition: all 0.18s;
+    }
+    .lang-btn:hover,
+    .lang-btn.active {
+      background: rgba(21,94,240,0.2);
+      border-color: rgba(21,94,240,0.5);
+      color: var(--white);
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(4,10,22,0.88);
+      backdrop-filter: blur(22px);
+      border-bottom: 1px solid var(--rim);
+    }
+    .nav-inner {
+      max-width: 1180px; margin: 0 auto; padding: 0 32px;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 76px;
+    }
+
+    /* BRAND — big name */
+    .nav-brand {
+      display: flex; align-items: center; gap: 16px;
+    }
+    /* SVG icon */
+    .brand-icon {
+      flex-shrink: 0;
+      width: 46px; height: 46px;
+      background: var(--blue);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .brand-icon svg { width: 26px; height: 26px; }
+    .brand-name {
+      font-family: var(--hd);
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--white);
+      line-height: 1;
+    }
+    .brand-name span { color: var(--cyan); }
+
+    .nav-links { display: flex; gap: 34px; list-style: none; }
+    .nav-links a {
+      font-size: 0.9rem; font-weight: 500;
+      color: var(--muted); letter-spacing: 0.03em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+
+    .nav-cta {
+      background: var(--blue); color: #fff;
+      padding: 11px 26px; border-radius: 7px;
+      font-family: var(--hd);
+      font-weight: 700; font-size: 1rem; letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 6px 24px rgba(21,94,240,0.35);
+      white-space: nowrap;
+    }
+    .nav-cta:hover {
+      background: var(--blue2);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 32px rgba(21,94,240,0.5);
+    }
+
+    /* hamburger */
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; padding: 6px;
+    }
+    .hamburger span {
+      display: block; width: 26px; height: 2px;
+      background: var(--white); border-radius: 2px; transition: 0.3s;
+    }
+    .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+
+    .mobile-menu {
+      display: none; flex-direction: column;
+      background: rgba(6,13,28,0.97);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--rim);
+      padding: 24px 32px 32px;
+      gap: 18px; position: relative; z-index: 99;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { font-size: 1.1rem; color: var(--muted); padding: 6px 0; }
+    .mobile-menu a:hover { color: var(--white); }
+    .mobile-menu .nav-cta { text-align: center; margin-top: 6px; }
+    .mobile-lang { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative; overflow: hidden;
+      padding: 120px 0 100px;
+    }
+    #hero .glow:nth-child(1) {
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(21,94,240,0.28) 0%, transparent 70%);
+      top: -200px; left: -250px;
+    }
+    #hero .glow:nth-child(2) {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(0,207,255,0.15) 0%, transparent 70%);
+      bottom: -100px; right: -150px;
+    }
+
+    .hero-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 64px; align-items: center;
+    }
+
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(21,94,240,0.12);
+      border: 1px solid rgba(21,94,240,0.35);
+      color: var(--cyan);
+      font-family: var(--hd);
+      font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 7px 16px; border-radius: 100px;
+      margin-bottom: 26px;
+    }
+    .hero-pill::before {
+      content: '';
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 8px var(--cyan);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50%      { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    h1.hero-title {
+      font-size: clamp(3rem, 5.5vw, 5rem);
+      font-weight: 800;
+      line-height: 1.0;
+      margin-bottom: 26px;
+      text-transform: uppercase;
+    }
+    h1.hero-title em {
+      font-style: normal;
+      color: var(--cyan);
+    }
+
+    .hero-desc {
+      font-size: 1.08rem; color: var(--muted);
+      max-width: 460px; margin-bottom: 40px; line-height: 1.8;
+    }
+
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 9px;
+      background: var(--blue); color: #fff;
+      padding: 15px 32px; border-radius: 8px;
+      font-family: var(--hd); font-weight: 700;
+      font-size: 1.05rem; letter-spacing: 0.07em; text-transform: uppercase;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 8px 28px rgba(21,94,240,0.38);
+    }
+    .btn-primary:hover {
+      background: var(--blue2); transform: translateY(-2px);
+      box-shadow: 0 14px 38px rgba(21,94,240,0.52);
+    }
+    .btn-primary svg { width: 18px; height: 18px; }
+
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1px solid rgba(255,255,255,0.15); color: var(--muted);
+      padding: 15px 28px; border-radius: 8px;
+      font-family: var(--hd); font-weight: 600;
+      font-size: 1.05rem; letter-spacing: 0.06em; text-transform: uppercase;
+      transition: border-color 0.2s, color 0.2s, transform 0.2s;
+    }
+    .btn-outline:hover {
+      border-color: rgba(255,255,255,0.3); color: var(--white); transform: translateY(-2px);
+    }
+
+    /* hero visual */
+    .hero-visual { position: relative; }
+    .hero-panel {
+      background: var(--card);
+      border: 1px solid var(--rim);
+      border-radius: 20px;
+      padding: 34px;
+      position: relative;
+    }
+    .hero-panel::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--blue), var(--cyan));
+      border-radius: 20px 20px 0 0;
+    }
+    .hero-icons { display: flex; gap: 12px; margin-bottom: 22px; }
+    .h-icon {
+      width: 52px; height: 52px;
+      background: rgba(21,94,240,0.13);
+      border: 1px solid rgba(21,94,240,0.28);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+    }
+    .hero-panel-title {
+      font-family: var(--hd); font-size: 1.2rem; font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .hero-panel-sub { font-size: 0.88rem; color: var(--muted); margin-bottom: 20px; }
+    .hero-badges { display: flex; gap: 6px; flex-wrap: wrap; }
+    .hbadge {
+      font-family: var(--hd); font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      background: rgba(0,207,255,0.08);
+      border: 1px solid rgba(0,207,255,0.22);
+      color: var(--cyan); padding: 4px 12px; border-radius: 100px;
+    }
+
+    .hero-float {
+      position: absolute;
+      background: var(--card);
+      border: 1px solid var(--rim);
+      border-radius: 12px;
+      padding: 14px 18px;
+    }
+    .hero-float-1 { top: -28px; right: -30px; min-width: 148px; }
+    .hero-float-2 { bottom: -26px; left: -28px; }
+    .hf-label { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 3px; }
+    .hf-value { font-family: var(--hd); font-size: 1.4rem; font-weight: 700; }
+    .hf-value.blue { color: var(--blue2); }
+    .hf-value.cyan { color: var(--cyan); }
+
+    /* float animation */
+    .hero-float-1 { animation: floatA 6s ease-in-out infinite; }
+    .hero-float-2 { animation: floatB 8s 1s ease-in-out infinite; }
+    @keyframes floatA { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-9px)} }
+    @keyframes floatB { 0%,100%{transform:translateY(0)} 50%{transform:translateY(8px)} }
+
+    /* hero fade-in */
+    .hero-content > * { animation: fadeUp 0.7s ease both; }
+    .hero-content > *:nth-child(1) { animation-delay: 0.05s; }
+    .hero-content > *:nth-child(2) { animation-delay: 0.15s; }
+    .hero-content > *:nth-child(3) { animation-delay: 0.25s; }
+    .hero-content > *:nth-child(4) { animation-delay: 0.35s; }
+    .hero-visual { animation: fadeUp 0.9s 0.2s ease both; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    /* ── TRUST STRIP ── */
+    .trust-strip {
+      background: var(--surf);
+      border-top: 1px solid var(--rim);
+      border-bottom: 1px solid var(--rim);
+      padding: 22px 0;
+    }
+    .trust-inner {
+      display: flex; justify-content: center;
+      gap: 48px; flex-wrap: wrap;
+    }
+    .trust-item {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 0.88rem; color: var(--muted);
+    }
+    .trust-item strong { color: var(--white); font-weight: 600; }
+    .trust-icon {
+      width: 34px; height: 34px;
+      background: rgba(21,94,240,0.12);
+      border: 1px solid rgba(21,94,240,0.25);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+    }
+
+    /* ── SECTION HEADER ── */
+    .section-header { text-align: center; margin-bottom: 68px; }
+    .section-header h2 {
+      font-size: clamp(2.2rem, 4vw, 3.4rem);
+      font-weight: 800; text-transform: uppercase; margin-bottom: 14px;
+    }
+    .section-header h2 em { font-style: normal; color: var(--cyan); }
+    .section-header p { color: var(--muted); font-size: 1.05rem; max-width: 520px; margin: 0 auto; }
+    .divider {
+      width: 52px; height: 3px;
+      background: linear-gradient(90deg, var(--blue), var(--cyan));
+      border-radius: 2px; margin: 18px auto 0;
+    }
+
+    /* reveal */
+    .reveal {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.vis { opacity: 1; transform: none; }
+
+    /* ── ABOUT ── */
+    #about { background: var(--deep); position: relative; }
+    #about .glow {
+      width: 550px; height: 550px;
+      background: radial-gradient(circle, rgba(0,207,255,0.09) 0%, transparent 70%);
+      top: -100px; right: -180px;
+    }
+
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 72px; align-items: center;
+    }
+    .about-text h2 {
+      font-size: clamp(2rem, 3.2vw, 3rem);
+      font-weight: 800; text-transform: uppercase; margin-bottom: 22px;
+    }
+    .about-text h2 em { font-style: normal; color: var(--cyan); }
+    .about-text p { color: var(--muted); font-size: 1rem; line-height: 1.85; margin-bottom: 18px; }
+
+    .about-stats {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 16px; margin-top: 36px;
+    }
+    .astat {
+      background: var(--card); border: 1px solid var(--rim);
+      border-radius: 12px; padding: 20px;
+    }
+    .astat .num {
+      font-family: var(--hd); font-size: 1.8rem; font-weight: 800;
+      color: var(--blue2); line-height: 1; margin-bottom: 4px;
+    }
+    .astat .lbl { font-size: 0.8rem; color: var(--muted); font-weight: 500; }
+
+    .about-panel {
+      background: var(--card); border: 1px solid var(--rim);
+      border-radius: 20px; padding: 38px 34px;
+      position: relative; overflow: hidden;
+    }
+    .about-panel::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--blue), var(--cyan));
+    }
+    .ap-icon { font-size: 2.6rem; margin-bottom: 18px; }
+    .about-panel h3 { font-family: var(--hd); font-size: 1.4rem; font-weight: 700; margin-bottom: 12px; }
+    .about-panel p { color: var(--muted); font-size: 0.94rem; line-height: 1.8; }
+    .check-list { margin-top: 20px; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .check-list li {
+      display: flex; align-items: flex-start; gap: 10px;
+      color: var(--muted); font-size: 0.92rem;
+    }
+    .check-list li::before {
+      content: '✓';
+      min-width: 22px; height: 22px;
+      background: rgba(21,94,240,0.14);
+      border: 1px solid rgba(21,94,240,0.32);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.68rem; color: var(--cyan); flex-shrink: 0;
+    }
+
+    /* ── PRODUCTS ── */
+    #products { background: var(--ink); }
+    .prod-grid {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 22px;
+    }
+    .prod-card {
+      background: var(--card); border: 1px solid var(--rim);
+      border-radius: 18px; padding: 34px 28px;
+      transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .prod-card::after {
+      content: ''; position: absolute; inset: 0; border-radius: 18px;
+      background: linear-gradient(140deg, rgba(21,94,240,0.07) 0%, transparent 55%);
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .prod-card:hover {
+      border-color: rgba(21,94,240,0.4);
+      transform: translateY(-5px);
+      box-shadow: 0 18px 50px rgba(0,0,0,0.35), 0 0 0 1px rgba(21,94,240,0.1);
+    }
+    .prod-card:hover::after { opacity: 1; }
+    .prod-icon {
+      font-size: 2.2rem; margin-bottom: 20px;
+      width: 60px; height: 60px;
+      background: rgba(21,94,240,0.11);
+      border: 1px solid rgba(21,94,240,0.24);
+      border-radius: 13px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .prod-card h3 { font-family: var(--hd); font-size: 1.3rem; font-weight: 700; text-transform: uppercase; margin-bottom: 10px; }
+    .prod-card p { color: var(--muted); font-size: 0.91rem; line-height: 1.78; margin-bottom: 18px; }
+    .ptags { display: flex; gap: 6px; flex-wrap: wrap; }
+    .ptag {
+      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.05em;
+      background: rgba(0,207,255,0.08); border: 1px solid rgba(0,207,255,0.2);
+      color: var(--cyan); padding: 4px 10px; border-radius: 100px;
+    }
+    .prod-wide {
+      grid-column: span 3;
+      display: grid; grid-template-columns: auto 1fr;
+      gap: 28px; align-items: start;
+    }
+    .prod-wide .prod-icon { margin-bottom: 0; }
+
+    /* ── WHY ── */
+    #why { background: var(--deep); position: relative; }
+    #why .glow {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(21,94,240,0.1) 0%, transparent 70%);
+      bottom: -120px; left: -160px;
+    }
+    .why-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 22px; }
+    .why-card {
+      background: var(--card); border: 1px solid var(--rim);
+      border-radius: 18px; padding: 32px 28px;
+      display: flex; gap: 20px; align-items: flex-start;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .why-card:hover { border-color: rgba(21,94,240,0.35); transform: translateY(-3px); }
+    .why-ico {
+      font-size: 1.5rem;
+      width: 50px; height: 50px; flex-shrink: 0;
+      background: rgba(21,94,240,0.11);
+      border: 1px solid rgba(21,94,240,0.24);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .why-body h3 { font-family: var(--hd); font-size: 1.15rem; font-weight: 700; text-transform: uppercase; margin-bottom: 8px; }
+    .why-body p { color: var(--muted); font-size: 0.91rem; line-height: 1.78; }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--ink); position: relative; }
+    #contact .glow {
+      width: 650px; height: 650px;
+      background: radial-gradient(circle, rgba(21,94,240,0.18) 0%, transparent 70%);
+      top: -150px; right: -220px;
+    }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.45fr; gap: 64px; align-items: start; }
+
+    .contact-info h2 {
+      font-family: var(--hd); font-size: clamp(2rem, 3vw, 2.8rem);
+      font-weight: 800; text-transform: uppercase; margin-bottom: 14px;
+    }
+    .contact-info h2 em { font-style: normal; color: var(--cyan); }
+    .contact-info p { color: var(--muted); font-size: 1rem; line-height: 1.8; margin-bottom: 34px; }
+
+    .cinfo-items { display: flex; flex-direction: column; gap: 16px; }
+    .cinfo-item { display: flex; gap: 14px; align-items: flex-start; }
+    .cinfo-ico {
+      width: 40px; height: 40px; flex-shrink: 0;
+      background: rgba(21,94,240,0.11);
+      border: 1px solid rgba(21,94,240,0.24);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; margin-top: 2px;
+    }
+    .cinfo-lbl { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-weight: 600; margin-bottom: 2px; }
+    .cinfo-val { font-size: 0.94rem; font-weight: 500; }
+    .cinfo-val a { color: var(--blue2); transition: color 0.2s; }
+    .cinfo-val a:hover { color: var(--cyan); }
+
+    /* form */
+    .form-wrap {
+      background: var(--card); border: 1px solid var(--rim);
+      border-radius: 20px; padding: 44px 40px;
+      position: relative; overflow: hidden;
+    }
+    .form-wrap::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--blue), var(--cyan));
+    }
+    .form-title { font-family: var(--hd); font-size: 1.4rem; font-weight: 700; text-transform: uppercase; margin-bottom: 28px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .fgroup { margin-bottom: 18px; }
+    .fgroup label {
+      display: block; font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 0.09em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 8px;
+    }
+    .fgroup input, .fgroup textarea, .fgroup select {
+      width: 100%;
+      background: rgba(6,13,28,0.7);
+      border: 1px solid var(--rim);
+      border-radius: 9px; padding: 13px 16px;
+      color: var(--white); font-family: var(--bd); font-size: 0.95rem;
+      outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+      appearance: none;
+    }
+    .fgroup input::placeholder, .fgroup textarea::placeholder { color: rgba(180,205,255,0.22); }
+    .fgroup input:focus, .fgroup textarea:focus, .fgroup select:focus {
+      border-color: rgba(21,94,240,0.6);
+      box-shadow: 0 0 0 3px rgba(21,94,240,0.12);
+    }
+    .fgroup textarea { resize: vertical; min-height: 128px; }
+    .fgroup select option { background: var(--surf); }
+    .btn-send {
+      width: 100%; border: none; cursor: pointer;
+      background: var(--blue); color: #fff;
+      padding: 16px; border-radius: 10px;
+      font-family: var(--hd); font-weight: 700;
+      font-size: 1.1rem; letter-spacing: 0.08em; text-transform: uppercase;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 8px 24px rgba(21,94,240,0.32); margin-top: 4px;
+    }
+    .btn-send:hover { background: var(--blue2); transform: translateY(-2px); box-shadow: 0 14px 34px rgba(21,94,240,0.48); }
+    .form-note { text-align: center; font-size: 0.76rem; color: var(--muted); margin-top: 14px; }
+    .success-msg {
+      display: none; background: rgba(0,180,100,0.1);
+      border: 1px solid rgba(0,180,100,0.3); border-radius: 10px;
+      padding: 14px 18px; color: #4dffad;
+      font-size: 0.92rem; text-align: center; margin-top: 14px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--surf);
+      border-top: 1px solid var(--rim);
+      padding: 64px 0 36px;
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 1.6fr 1fr 1fr;
+      gap: 52px; margin-bottom: 52px;
+    }
+    .footer-brand-name {
+      font-family: var(--hd); font-size: 1.8rem; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.06em;
+      display: flex; align-items: center; gap: 12px; margin-bottom: 14px;
+    }
+    .footer-brand-name .fi {
+      width: 38px; height: 38px; background: var(--blue);
+      border-radius: 8px; display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .footer-brand-name .fi svg { width: 22px; height: 22px; }
+    .footer-brand-name span.c { color: var(--cyan); }
+    .footer-brand p { color: var(--muted); font-size: 0.88rem; line-height: 1.8; }
+    .footer-col h4 {
+      font-family: var(--hd); font-size: 0.82rem; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 16px;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul li, .footer-col ul li a {
+      color: rgba(180,205,255,0.6); font-size: 0.88rem; transition: color 0.2s;
+    }
+    .footer-col ul li a:hover { color: var(--white); }
+    .footer-bottom {
+      border-top: 1px solid var(--rim); padding-top: 28px;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px;
+    }
+    .footer-bottom p { font-size: 0.8rem; color: rgba(180,205,255,0.35); }
+    .vat-pill {
+      font-size: 0.76rem; color: rgba(180,205,255,0.35);
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--rim); padding: 4px 14px; border-radius: 100px;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 960px) {
+      .nav-links, .nav-cta.d { display: none; }
+      .hamburger { display: flex; }
+      .brand-name { font-size: 1.5rem; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-visual { order: -1; }
+      .about-grid { grid-template-columns: 1fr; gap: 50px; }
+      .prod-grid { grid-template-columns: 1fr; }
+      .prod-wide { grid-column: span 1; grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 36px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+    @media (max-width: 600px) {
+      .section-pad { padding: 72px 0; }
+      .form-row { grid-template-columns: 1fr; }
+      .form-wrap { padding: 30px 22px; }
+      .hero-float-1, .hero-float-2 { display: none; }
+      .topbar { display: none; }
+      .brand-name { font-size: 1.3rem; }
+      .trust-inner { gap: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─────────────────────── TOP BAR ─────────────────────── -->
+<div class="topbar">
+  <div class="topbar-left">
+    <span>📍</span>
+    Blendas Gata 59, 422 38 Hisings Backa, Sweden &nbsp;·&nbsp;
+    <a href="mailto:info@mobilebayab.com" style="color:var(--cyan)">info@mobilebayab.com</a>
+  </div>
+  <div class="lang-switcher" id="topLang">
+    <button class="lang-btn active" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" onclick="setLang('es')">ES</button>
+    <button class="lang-btn" onclick="setLang('de')">DE</button>
+    <button class="lang-btn" onclick="setLang('fr')">FR</button>
+  </div>
+</div>
+
+<!-- ─────────────────────── NAV ─────────────────────── -->
+<nav>
+  <div class="nav-inner">
+    <a href="#hero" class="nav-brand">
+      <div class="brand-icon">
+        <!-- Signal wave icon -->
+        <svg viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 13C4 8.03 8.03 4 13 4C17.97 4 22 8.03 22 13" stroke="#00CFFF" stroke-width="2" stroke-linecap="round" fill="none"/>
+          <path d="M7 13C7 9.69 9.69 7 13 7C16.31 7 19 9.69 19 13" stroke="white" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.75"/>
+          <circle cx="13" cy="18" r="2.5" fill="#00CFFF"/>
+        </svg>
+      </div>
+      <div class="brand-name">MOBILE BAY <span>AB</span></div>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#about" data-i="nav_about">About</a></li>
+      <li><a href="#products" data-i="nav_products">Products</a></li>
+      <li><a href="#why" data-i="nav_why">Why Us</a></li>
+      <li><a href="#contact" data-i="nav_contact">Contact</a></li>
+    </ul>
+
+    <a href="#contact" class="nav-cta d" data-i="nav_cta">Get in Touch</a>
+
+    <div class="hamburger" id="hbg" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- mobile menu -->
+<div class="mobile-menu" id="mobMenu">
+  <a href="#about" onclick="closeMob()" data-i="nav_about">About</a>
+  <a href="#products" onclick="closeMob()" data-i="nav_products">Products</a>
+  <a href="#why" onclick="closeMob()" data-i="nav_why">Why Us</a>
+  <a href="#contact" onclick="closeMob()" data-i="nav_contact">Contact</a>
+  <a href="#contact" class="nav-cta" onclick="closeMob()" data-i="nav_cta">Get in Touch</a>
+  <div class="mobile-lang">
+    <button class="lang-btn active" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" onclick="setLang('es')">ES</button>
+    <button class="lang-btn" onclick="setLang('de')">DE</button>
+    <button class="lang-btn" onclick="setLang('fr')">FR</button>
+  </div>
+</div>
+
+<!-- ─────────────────────── HERO ─────────────────────── -->
+<section id="hero">
+  <div class="glow"></div>
+  <div class="glow"></div>
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <div class="hero-pill" data-i="hero_pill">For Individuals &amp; Businesses</div>
+        <h1 class="hero-title" data-i="hero_h1">Your Trusted<br /><em>Tech Supplier</em><br />in Sweden</h1>
+        <p class="hero-desc" data-i="hero_desc">Mobile Bay AB supplies brand new and pre-owned mobile phones, laptops, and gaming consoles — to private customers and businesses alike, at competitive prices.</p>
+        <div class="hero-btns">
+          <a href="#contact" class="btn-primary" data-i="hero_cta">
+            Contact Us
+            <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="#products" class="btn-outline" data-i="hero_products">View Products</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-panel">
+          <div class="hero-icons">
+            <div class="h-icon">📱</div>
+            <div class="h-icon">💻</div>
+            <div class="h-icon">🎮</div>
+          </div>
+          <div class="hero-panel-title" data-i="panel_title">Complete Tech Catalogue</div>
+          <div class="hero-panel-sub" data-i="panel_sub">Phones · Laptops · Gaming Consoles</div>
+          <div class="hero-badges">
+            <span class="hbadge" data-i="badge_new">Brand New</span>
+            <span class="hbadge" data-i="badge_used">Pre-Owned</span>
+            <span class="hbadge" data-i="badge_who">All Customers</span>
+            <span class="hbadge" data-i="badge_eu">EU Based</span>
+          </div>
+        </div>
+        <div class="hero-float hero-float-1">
+          <div class="hf-label" data-i="float1_lbl">Who We Serve</div>
+          <div class="hf-value blue" data-i="float1_val">Everyone</div>
+        </div>
+        <div class="hero-float hero-float-2">
+          <div class="hf-label" data-i="float2_lbl">Quality</div>
+          <div class="hf-value cyan">✓ Verified</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────── TRUST STRIP ─────────────────────── -->
+<div class="trust-strip">
+  <div class="trust-inner">
+    <div class="trust-item">
+      <div class="trust-icon">🏢</div>
+      <div><strong data-i="trust1_h">VAT Registered</strong><br /><span data-i="trust1_s">SE559342735301</span></div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">📦</div>
+      <div><strong data-i="trust2_h">New &amp; Used Stock</strong><br /><span data-i="trust2_s">All categories available</span></div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">👤</div>
+      <div><strong data-i="trust3_h">Individuals Welcome</strong><br /><span data-i="trust3_s">No minimum order</span></div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">🤝</div>
+      <div><strong data-i="trust4_h">Business Orders</strong><br /><span data-i="trust4_s">Bulk &amp; wholesale supply</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ─────────────────────── ABOUT ─────────────────────── -->
+<section id="about" class="section-pad">
+  <div class="glow"></div>
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <span class="tag" data-i="about_tag">About Mobile Bay AB</span>
+        <h2 data-i="about_h2">Tech for <em>Everyone</em> —<br />Individuals &amp; Businesses</h2>
+        <p data-i="about_p1">Mobile Bay AB is a Swedish supplier of consumer electronics serving both private individuals and companies. Whether you need a single device or a large bulk order, we have the stock and flexibility to meet your needs.</p>
+        <p data-i="about_p2">Our catalogue includes brand new units from leading manufacturers and carefully sourced, quality-checked pre-owned devices — giving every customer the right option at the right price.</p>
+        <div class="about-stats">
+          <div class="astat">
+            <div class="num">B2C</div>
+            <div class="lbl" data-i="stat1">Private Buyers</div>
+          </div>
+          <div class="astat">
+            <div class="num">B2B</div>
+            <div class="lbl" data-i="stat2">Business Orders</div>
+          </div>
+          <div class="astat">
+            <div class="num">New</div>
+            <div class="lbl" data-i="stat3">&amp; Used Stock</div>
+          </div>
+          <div class="astat">
+            <div class="num">EU</div>
+            <div class="lbl" data-i="stat4">VAT Registered</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="about-panel">
+          <div class="ap-icon">🏢</div>
+          <h3 data-i="ap_h3">A Reliable Supplier for All</h3>
+          <p data-i="ap_p">Headquartered in Gothenburg, Sweden, Mobile Bay AB operates with full VAT registration and transparent business practices. We welcome both private customers and business clients, with flexible arrangements to suit any order size.</p>
+          <ul class="check-list">
+            <li data-i="cl1">EU VAT registered (SE559342735301)</li>
+            <li data-i="cl2">Open to private individuals and companies</li>
+            <li data-i="cl3">Quality-controlled pre-owned stock</li>
+            <li data-i="cl4">Single units and bulk orders welcome</li>
+            <li data-i="cl5">Fast and reliable processing</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────── PRODUCTS ─────────────────────── -->
+<section id="products" class="section-pad">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="tag" data-i="prod_tag">Products &amp; Services</span>
+      <h2 data-i="prod_h2">What We <em>Offer</em></h2>
+      <p data-i="prod_sub">Premium consumer electronics for private buyers and businesses. Brand new and pre-owned stock across all categories.</p>
+      <div class="divider"></div>
+    </div>
+    <div class="prod-grid">
+      <div class="prod-card reveal">
+        <div class="prod-icon">📱</div>
+        <h3 data-i="p1_h">Mobile Phones</h3>
+        <p data-i="p1_p">Smartphones from all leading brands — brand new (sealed) and quality-graded pre-owned. One handset or a hundred, we can help.</p>
+        <div class="ptags">
+          <span class="ptag" data-i="p1_t1">Brand New</span>
+          <span class="ptag" data-i="p1_t2">Pre-Owned</span>
+          <span class="ptag" data-i="p1_t3">All Brands</span>
+        </div>
+      </div>
+      <div class="prod-card reveal">
+        <div class="prod-icon">💻</div>
+        <h3 data-i="p2_h">Laptops</h3>
+        <p data-i="p2_p">Consumer and business-grade laptops from top manufacturers. New and refurbished — ideal for personal use, students, startups, or corporate fleets.</p>
+        <div class="ptags">
+          <span class="ptag" data-i="p2_t1">New Stock</span>
+          <span class="ptag" data-i="p2_t2">Refurbished</span>
+          <span class="ptag" data-i="p2_t3">Single &amp; Bulk</span>
+        </div>
+      </div>
+      <div class="prod-card reveal">
+        <div class="prod-icon">🎮</div>
+        <h3 data-i="p3_h">Gaming Consoles</h3>
+        <p data-i="p3_p">PlayStation 5, Xbox, Nintendo Switch and more. For individual gamers or businesses buying in volume — we have consoles in stock.</p>
+        <div class="ptags">
+          <span class="ptag">PS5</span>
+          <span class="ptag">Xbox</span>
+          <span class="ptag">Nintendo</span>
+        </div>
+      </div>
+      <div class="prod-card prod-wide reveal">
+        <div class="prod-icon">📦</div>
+        <div>
+          <h3 data-i="p4_h">Flexible Orders — Single Units to Bulk Supply</h3>
+          <p data-i="p4_p">Mobile Bay AB serves everyone from private buyers looking for a single device to businesses placing large wholesale orders. No minimum order for individuals; competitive bulk pricing for companies. All transactions include proper EU-compliant documentation.</p>
+          <div class="ptags" style="margin-top:14px">
+            <span class="ptag" data-i="p4_t1">No Minimum (Individuals)</span>
+            <span class="ptag" data-i="p4_t2">Bulk Discounts (Business)</span>
+            <span class="ptag" data-i="p4_t3">EU Compliant</span>
+            <span class="ptag" data-i="p4_t4">Mixed Lots Available</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────── WHY ─────────────────────── -->
+<section id="why" class="section-pad">
+  <div class="glow"></div>
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="tag" data-i="why_tag">Why Choose Us</span>
+      <h2 data-i="why_h2">The <em>Mobile Bay AB</em> Advantage</h2>
+      <p data-i="why_sub">We go beyond simple supply. Our commitment to quality, transparency, and service sets us apart.</p>
+      <div class="divider"></div>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="why-ico">💰</div>
+        <div class="why-body">
+          <h3 data-i="w1_h">Competitive Pricing</h3>
+          <p data-i="w1_p">Our direct sourcing relationships allow us to offer competitive prices for both individual buyers and bulk business orders — helping you get more value.</p>
+        </div>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-ico">✅</div>
+        <div class="why-body">
+          <h3 data-i="w2_h">Quality Assurance</h3>
+          <p data-i="w2_p">Every pre-owned unit is graded and verified before dispatch. Brand new stock is supplied sealed and authentic. You receive exactly what you order.</p>
+        </div>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-ico">🔗</div>
+        <div class="why-body">
+          <h3 data-i="w3_h">Reliable Supply Chain</h3>
+          <p data-i="w3_p">We maintain consistent stock across all categories. Our partners and customers rely on us for predictable, timely fulfilment — at any volume.</p>
+        </div>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-ico">🤝</div>
+        <div class="why-body">
+          <h3 data-i="w4_h">Trusted Business</h3>
+          <p data-i="w4_p">Fully registered in Sweden with VAT compliance and transparent practices. We operate with integrity and welcome both private customers and long-term business partners.</p>
+        </div>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-ico">📊</div>
+        <div class="why-body">
+          <h3 data-i="w5_h">Flexible for Everyone</h3>
+          <p data-i="w5_p">From a single device for personal use to hundreds of units for a business — no barriers to getting started. Just reach out and we'll find the right solution.</p>
+        </div>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-ico">🌍</div>
+        <div class="why-body">
+          <h3 data-i="w6_h">European Coverage</h3>
+          <p data-i="w6_p">Based in Sweden and positioned within the EU, we serve clients across Europe with compliant cross-border transactions and efficient logistics.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────── CONTACT ─────────────────────── -->
+<section id="contact" class="section-pad">
+  <div class="glow"></div>
+  <div class="container">
+    <div class="contact-grid">
+      <div class="reveal">
+        <span class="tag" data-i="contact_tag">Get in Touch</span>
+        <h2 class="contact-info" style="font-family:var(--hd);font-size:clamp(2rem,3vw,2.8rem);font-weight:800;text-transform:uppercase;margin-bottom:14px;">
+          <span data-i="contact_h">We're Here<br /><em style="font-style:normal;color:var(--cyan)">to Help</em></span>
+        </h2>
+        <p class="contact-info" style="color:var(--muted);font-size:1rem;line-height:1.8;margin-bottom:34px;" data-i="contact_p">Whether you're a private individual looking for a device or a business with bulk requirements — send us a message and we'll respond promptly.</p>
+        <div class="cinfo-items">
+          <div class="cinfo-item">
+            <div class="cinfo-ico">🏢</div>
+            <div>
+              <div class="cinfo-lbl" data-i="ci_co">Company</div>
+              <div class="cinfo-val">Mobile Bay AB</div>
+            </div>
+          </div>
+          <div class="cinfo-item">
+            <div class="cinfo-ico">📍</div>
+            <div>
+              <div class="cinfo-lbl" data-i="ci_addr">Address</div>
+              <div class="cinfo-val">Blendas Gata 59, 422 38 Hisings Backa, Sweden</div>
+            </div>
+          </div>
+          <div class="cinfo-item">
+            <div class="cinfo-ico">✉️</div>
+            <div>
+              <div class="cinfo-lbl" data-i="ci_email">Email</div>
+              <div class="cinfo-val"><a href="mailto:info@mobilebayab.com">info@mobilebayab.com</a></div>
+            </div>
+          </div>
+          <div class="cinfo-item">
+            <div class="cinfo-ico">🔢</div>
+            <div>
+              <div class="cinfo-lbl" data-i="ci_vat">VAT Number</div>
+              <div class="cinfo-val">SE559342735301</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-wrap reveal">
+        <div class="form-title" data-i="form_title">Send a Message</div>
+        <form id="contactForm" onsubmit="sendForm(event)">
+          <div class="form-row">
+            <div class="fgroup">
+              <label data-i="f_name">Full Name *</label>
+              <input type="text" placeholder="John Smith" required />
+            </div>
+            <div class="fgroup">
+              <label data-i="f_phone">Phone Number</label>
+              <input type="tel" placeholder="+46 70 000 0000" />
+            </div>
+          </div>
+          <div class="fgroup">
+            <label data-i="f_email">Email Address *</label>
+            <input type="email" placeholder="your@email.com" required />
+          </div>
+          <div class="fgroup">
+            <label data-i="f_type">I am a *</label>
+            <select required>
+              <option value="" disabled selected></option>
+              <option data-i="f_type_ind" value="individual">Private Individual</option>
+              <option data-i="f_type_biz" value="business">Business / Company</option>
+            </select>
+          </div>
+          <div class="fgroup">
+            <label data-i="f_msg">Message *</label>
+            <textarea placeholder="Tell us what you're looking for — product, quantity, or any questions..." required></textarea>
+          </div>
+          <button type="submit" class="btn-send" data-i="f_send">Send Message →</button>
+          <div class="form-note" data-i="f_note">We typically respond within 1 business day.</div>
+          <div class="success-msg" id="successMsg" data-i="f_success">✓ Message sent! We'll be in touch shortly.</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────── FOOTER ─────────────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-brand-name">
+          <div class="fi">
+            <svg viewBox="0 0 22 22" fill="none">
+              <path d="M3 11C3 6.58 6.58 3 11 3C15.42 3 19 6.58 19 11" stroke="#00CFFF" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+              <path d="M6 11C6 8.24 8.24 6 11 6C13.76 6 16 8.24 16 11" stroke="white" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.7"/>
+              <circle cx="11" cy="15.5" r="2" fill="#00CFFF"/>
+            </svg>
+          </div>
+          MOBILE BAY <span class="c">AB</span>
+        </div>
+        <p data-i="footer_desc">Supplier of mobile phones, laptops, and gaming consoles — brand new and pre-owned. Open to private individuals and businesses across Europe.</p>
+      </div>
+      <div class="footer-col">
+        <h4 data-i="footer_nav">Navigation</h4>
+        <ul>
+          <li><a href="#about" data-i="nav_about">About Us</a></li>
+          <li><a href="#products" data-i="nav_products">Products</a></li>
+          <li><a href="#why" data-i="nav_why">Why Choose Us</a></li>
+          <li><a href="#contact" data-i="nav_contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-i="footer_contact">Contact</h4>
+        <ul>
+          <li><a href="mailto:info@mobilebayab.com">info@mobilebayab.com</a></li>
+          <li>Blendas Gata 59</li>
+          <li>422 38 Hisings Backa</li>
+          <li>Sweden</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p data-i="footer_copy">© 2025 Mobile Bay AB. All rights reserved.</p>
+      <span class="vat-pill">VAT: SE559342735301</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ─────────────────────── SCRIPTS ─────────────────────── -->
+<script>
+  /* ── TRANSLATIONS ── */
+  const T = {
+    en: {
+      nav_about:'About', nav_products:'Products', nav_why:'Why Us', nav_contact:'Contact', nav_cta:'Get in Touch',
+      hero_pill:'For Individuals & Businesses',
+      hero_h1:'Your Trusted<br /><em>Tech Supplier</em><br />in Sweden',
+      hero_desc:'Mobile Bay AB supplies brand new and pre-owned mobile phones, laptops, and gaming consoles — to private customers and businesses alike, at competitive prices.',
+      hero_cta:'Contact Us', hero_products:'View Products',
+      panel_title:'Complete Tech Catalogue', panel_sub:'Phones · Laptops · Gaming Consoles',
+      badge_new:'Brand New', badge_used:'Pre-Owned', badge_who:'All Customers', badge_eu:'EU Based',
+      float1_lbl:'Who We Serve', float1_val:'Everyone',float2_lbl:'Quality',
+      trust1_h:'VAT Registered', trust1_s:'SE559342735301',
+      trust2_h:'New & Used Stock', trust2_s:'All categories available',
+      trust3_h:'Individuals Welcome', trust3_s:'No minimum order',
+      trust4_h:'Business Orders', trust4_s:'Bulk & wholesale supply',
+      about_tag:'About Mobile Bay AB',
+      about_h2:'Tech for <em>Everyone</em> —<br />Individuals & Businesses',
+      about_p1:'Mobile Bay AB is a Swedish supplier of consumer electronics serving both private individuals and companies. Whether you need a single device or a large bulk order, we have the stock and flexibility to meet your needs.',
+      about_p2:'Our catalogue includes brand new units from leading manufacturers and carefully sourced, quality-checked pre-owned devices — giving every customer the right option at the right price.',
+      stat1:'Private Buyers', stat2:'Business Orders', stat3:'& Used Stock', stat4:'VAT Registered',
+      ap_h3:'A Reliable Supplier for All',
+      ap_p:'Headquartered in Gothenburg, Sweden, Mobile Bay AB operates with full VAT registration and transparent business practices. We welcome both private customers and business clients.',
+      cl1:'EU VAT registered (SE559342735301)', cl2:'Open to private individuals and companies',
+      cl3:'Quality-controlled pre-owned stock', cl4:'Single units and bulk orders welcome', cl5:'Fast and reliable processing',
+      prod_tag:'Products & Services', prod_h2:'What We <em>Offer</em>',
+      prod_sub:'Premium consumer electronics for private buyers and businesses. Brand new and pre-owned stock across all categories.',
+      p1_h:'Mobile Phones', p1_p:'Smartphones from all leading brands — brand new (sealed) and quality-graded pre-owned. One handset or a hundred, we can help.',
+      p1_t1:'Brand New', p1_t2:'Pre-Owned', p1_t3:'All Brands',
+      p2_h:'Laptops', p2_p:'Consumer and business-grade laptops from top manufacturers. New and refurbished — ideal for personal use, students, startups, or corporate fleets.',
+      p2_t1:'New Stock', p2_t2:'Refurbished', p2_t3:'Single & Bulk',
+      p3_h:'Gaming Consoles', p3_p:'PlayStation 5, Xbox, Nintendo Switch and more. For individual gamers or businesses buying in volume.',
+      p4_h:'Flexible Orders — Single Units to Bulk Supply',
+      p4_p:'Mobile Bay AB serves everyone from private buyers looking for a single device to businesses placing large wholesale orders. No minimum for individuals; competitive bulk pricing for companies.',
+      p4_t1:'No Minimum (Individuals)', p4_t2:'Bulk Discounts (Business)', p4_t3:'EU Compliant', p4_t4:'Mixed Lots Available',
+      why_tag:'Why Choose Us', why_h2:'The <em>Mobile Bay AB</em> Advantage',
+      why_sub:'We go beyond simple supply. Our commitment to quality, transparency, and service sets us apart.',
+      w1_h:'Competitive Pricing', w1_p:'Our direct sourcing allows us to offer competitive prices for both individuals and bulk business orders.',
+      w2_h:'Quality Assurance', w2_p:'Every pre-owned unit is graded and verified before dispatch. You receive exactly what you order.',
+      w3_h:'Reliable Supply Chain', w3_p:'Consistent stock across all categories. Predictable, timely fulfilment at any volume.',
+      w4_h:'Trusted Business', w4_p:'Fully registered in Sweden with VAT compliance. We welcome private customers and long-term business partners.',
+      w5_h:'Flexible for Everyone', w5_p:'From one device for personal use to hundreds for a business — no barriers. Just reach out.',
+      w6_h:'European Coverage', w6_p:'Based in Sweden within the EU, serving clients across Europe with compliant cross-border transactions.',
+      contact_tag:'Get in Touch', contact_h:'We\'re Here<br /><em style="font-style:normal;color:var(--cyan)">to Help</em>',
+      contact_p:'Whether you\'re a private individual or a business with bulk requirements — send us a message.',
+      ci_co:'Company', ci_addr:'Address', ci_email:'Email', ci_vat:'VAT Number',
+      form_title:'Send a Message', f_name:'Full Name *', f_phone:'Phone Number', f_email:'Email Address *',
+      f_type:'I am a *', f_type_ind:'Private Individual', f_type_biz:'Business / Company',
+      f_msg:'Message *', f_send:'Send Message →', f_note:'We typically respond within 1 business day.',
+      f_success:'✓ Message sent! We\'ll be in touch shortly.',
+      footer_desc:'Supplier of mobile phones, laptops, and gaming consoles — brand new and pre-owned. Open to private individuals and businesses across Europe.',
+      footer_nav:'Navigation', footer_contact:'Contact', footer_copy:'© 2025 Mobile Bay AB. All rights reserved.'
+    },
+    es: {
+      nav_about:'Nosotros', nav_products:'Productos', nav_why:'Por qué Nosotros', nav_contact:'Contacto', nav_cta:'Contáctanos',
+      hero_pill:'Para Particulares y Empresas',
+      hero_h1:'Tu Proveedor de<br /><em>Tecnología</em><br />de Confianza',
+      hero_desc:'Mobile Bay AB suministra teléfonos móviles, portátiles y consolas de videojuegos nuevos y de segunda mano — a particulares y empresas, a precios competitivos.',
+      hero_cta:'Contáctanos', hero_products:'Ver Productos',
+      panel_title:'Catálogo Tecnológico Completo', panel_sub:'Móviles · Portátiles · Consolas',
+      badge_new:'Nuevo', badge_used:'Segunda Mano', badge_who:'Todos los Clientes', badge_eu:'Basado en la UE',
+      float1_lbl:'A Quién Servimos', float1_val:'A Todos', float2_lbl:'Calidad',
+      trust1_h:'Registro IVA', trust1_s:'SE559342735301',
+      trust2_h:'Stock Nuevo y Usado', trust2_s:'Todas las categorías',
+      trust3_h:'Particulares Bienvenidos', trust3_s:'Sin pedido mínimo',
+      trust4_h:'Pedidos Empresariales', trust4_s:'Suministro al por mayor',
+      about_tag:'Sobre Mobile Bay AB',
+      about_h2:'Tecnología para <em>Todos</em> —<br />Particulares y Empresas',
+      about_p1:'Mobile Bay AB es un proveedor sueco de electrónica de consumo que atiende tanto a particulares como a empresas. Ya sea que necesite un solo dispositivo o un pedido grande, tenemos el stock para satisfacer sus necesidades.',
+      about_p2:'Nuestro catálogo incluye unidades nuevas de los principales fabricantes y dispositivos de segunda mano verificados y de calidad.',
+      stat1:'Compradores Privados', stat2:'Pedidos Empresariales', stat3:'y Stock Usado', stat4:'IVA Registrado',
+      ap_h3:'Un Proveedor Fiable para Todos',
+      ap_p:'Con sede en Gotemburgo, Suecia, Mobile Bay AB opera con pleno registro de IVA y prácticas empresariales transparentes.',
+      cl1:'IVA UE registrado (SE559342735301)', cl2:'Abierto a particulares y empresas',
+      cl3:'Stock de segunda mano controlado', cl4:'Unidades individuales y pedidos al por mayor', cl5:'Tramitación rápida y fiable',
+      prod_tag:'Productos y Servicios', prod_h2:'Lo que <em>Ofrecemos</em>',
+      prod_sub:'Electrónica de consumo premium para compradores privados y empresas.',
+      p1_h:'Teléfonos Móviles', p1_p:'Smartphones de las principales marcas — nuevos y de segunda mano. Uno o cien, podemos ayudarle.',
+      p1_t1:'Nuevo', p1_t2:'Segunda Mano', p1_t3:'Todas las Marcas',
+      p2_h:'Portátiles', p2_p:'Portátiles para consumo y empresa. Nuevos y reacondicionados — ideales para uso personal, estudiantes, startups o flotas corporativas.',
+      p2_t1:'Stock Nuevo', p2_t2:'Reacondicionado', p2_t3:'Individual y al por mayor',
+      p3_h:'Consolas de Videojuegos', p3_p:'PlayStation 5, Xbox, Nintendo Switch y más. Para jugadores individuales o empresas.',
+      p4_h:'Pedidos Flexibles — Unidades Individuales o al por Mayor',
+      p4_p:'Mobile Bay AB atiende a todos, desde compradores privados hasta empresas con grandes pedidos al por mayor.',
+      p4_t1:'Sin Mínimo (Particulares)', p4_t2:'Descuentos por Volumen', p4_t3:'Cumplimiento UE', p4_t4:'Lotes Mixtos',
+      why_tag:'Por qué Elegirnos', why_h2:'La Ventaja de <em>Mobile Bay AB</em>',
+      why_sub:'Más que simple suministro. Nuestro compromiso con la calidad y el servicio nos diferencia.',
+      w1_h:'Precios Competitivos', w1_p:'Precios competitivos para particulares y pedidos empresariales al por mayor.',
+      w2_h:'Control de Calidad', w2_p:'Cada unidad de segunda mano es verificada antes del envío.',
+      w3_h:'Cadena de Suministro Fiable', w3_p:'Stock constante en todas las categorías. Cumplimiento puntual a cualquier volumen.',
+      w4_h:'Empresa de Confianza', w4_p:'Registrada en Suecia con cumplimiento del IVA. Bienvenidos particulares y socios empresariales.',
+      w5_h:'Flexible para Todos', w5_p:'Desde un dispositivo personal hasta cientos para una empresa — sin barreras.',
+      w6_h:'Cobertura Europea', w6_p:'Con sede en Suecia, dentro de la UE, atendemos a clientes en toda Europa.',
+      contact_tag:'Contáctenos', contact_h:'Estamos Aquí<br /><em style="font-style:normal;color:var(--cyan)">para Ayudar</em>',
+      contact_p:'Sea usted un particular o una empresa — envíenos un mensaje y le responderemos pronto.',
+      ci_co:'Empresa', ci_addr:'Dirección', ci_email:'Correo Electrónico', ci_vat:'Número de IVA',
+      form_title:'Enviar un Mensaje', f_name:'Nombre Completo *', f_phone:'Teléfono', f_email:'Correo Electrónico *',
+      f_type:'Soy *', f_type_ind:'Particular', f_type_biz:'Empresa',
+      f_msg:'Mensaje *', f_send:'Enviar Mensaje →', f_note:'Normalmente respondemos en 1 día laborable.',
+      f_success:'✓ ¡Mensaje enviado! Nos pondremos en contacto pronto.',
+      footer_desc:'Proveedor de móviles, portátiles y consolas — nuevos y de segunda mano. Abierto a particulares y empresas en toda Europa.',
+      footer_nav:'Navegación', footer_contact:'Contacto', footer_copy:'© 2025 Mobile Bay AB. Todos los derechos reservados.'
+    },
+    de: {
+      nav_about:'Über Uns', nav_products:'Produkte', nav_why:'Warum Wir', nav_contact:'Kontakt', nav_cta:'Kontaktieren',
+      hero_pill:'Für Privatpersonen & Unternehmen',
+      hero_h1:'Ihr Vertrauenswürdiger<br /><em>Tech-Lieferant</em><br />in Schweden',
+      hero_desc:'Mobile Bay AB liefert neue und gebrauchte Mobiltelefone, Laptops und Spielkonsolen — an Privatpersonen und Unternehmen zu wettbewerbsfähigen Preisen.',
+      hero_cta:'Kontaktieren', hero_products:'Produkte Ansehen',
+      panel_title:'Vollständiger Tech-Katalog', panel_sub:'Telefone · Laptops · Konsolen',
+      badge_new:'Nagelneu', badge_used:'Gebraucht', badge_who:'Alle Kunden', badge_eu:'EU-basiert',
+      float1_lbl:'Wen Wir Bedienen', float1_val:'Alle', float2_lbl:'Qualität',
+      trust1_h:'MwSt. Registriert', trust1_s:'SE559342735301',
+      trust2_h:'Neu- & Gebrauchtware', trust2_s:'Alle Kategorien verfügbar',
+      trust3_h:'Privatpersonen Willkommen', trust3_s:'Kein Mindestbestellwert',
+      trust4_h:'Unternehmensbestellungen', trust4_s:'Groß- & Mengenlieferung',
+      about_tag:'Über Mobile Bay AB',
+      about_h2:'Technik für <em>Alle</em> —<br />Privatpersonen & Unternehmen',
+      about_p1:'Mobile Bay AB ist ein schwedischer Anbieter von Unterhaltungselektronik, der sowohl Privatpersonen als auch Unternehmen bedient. Ob ein Gerät oder eine große Bestellung — wir haben den Bestand.',
+      about_p2:'Unser Katalog umfasst fabrikneue Geräte führender Hersteller sowie sorgfältig geprüfte Gebrauchtgeräte.',
+      stat1:'Privatkäufer', stat2:'Unternehmensbestellungen', stat3:'& Gebrauchtware', stat4:'MwSt. Registriert',
+      ap_h3:'Ein Zuverlässiger Lieferant für Alle',
+      ap_p:'Mit Hauptsitz in Göteborg, Schweden, arbeitet Mobile Bay AB mit vollständiger MwSt.-Registrierung und transparenten Geschäftspraktiken.',
+      cl1:'EU-MwSt. registriert (SE559342735301)', cl2:'Offen für Privatpersonen und Unternehmen',
+      cl3:'Qualitätskontrollierte Gebrauchtware', cl4:'Einzelbestellungen und Großbestellungen', cl5:'Schnelle und zuverlässige Bearbeitung',
+      prod_tag:'Produkte & Dienstleistungen', prod_h2:'Was Wir <em>Anbieten</em>',
+      prod_sub:'Premium-Unterhaltungselektronik für Privatpersonen und Unternehmen.',
+      p1_h:'Mobiltelefone', p1_p:'Smartphones aller führenden Marken — neu und qualitätsgeprüft gebraucht. Ein Gerät oder hundert, wir helfen.',
+      p1_t1:'Nagelneu', p1_t2:'Gebraucht', p1_t3:'Alle Marken',
+      p2_h:'Laptops', p2_p:'Consumer- und Business-Laptops. Neu und refurbished — für Privatnutzung, Studenten, Startups oder Unternehmensflotten.',
+      p2_t1:'Neuware', p2_t2:'Refurbished', p2_t3:'Einzel & Bulk',
+      p3_h:'Spielkonsolen', p3_p:'PlayStation 5, Xbox, Nintendo Switch und mehr. Für Einzelspieler oder Unternehmen.',
+      p4_h:'Flexible Bestellungen — Einzelgeräte bis Großlieferung',
+      p4_p:'Mobile Bay AB bedient alle — von Privatpersonen bis zu Unternehmen mit großen Großhandelsbestellungen.',
+      p4_t1:'Kein Minimum (Privatpersonen)', p4_t2:'Mengenrabatte (Unternehmen)', p4_t3:'EU-konform', p4_t4:'Gemischte Lose',
+      why_tag:'Warum Uns Wählen', why_h2:'Der <em>Mobile Bay AB</em> Vorteil',
+      why_sub:'Mehr als einfache Lieferung. Unser Engagement für Qualität und Service unterscheidet uns.',
+      w1_h:'Wettbewerbsfähige Preise', w1_p:'Direkte Bezugsquellen ermöglichen wettbewerbsfähige Preise für Privat- und Geschäftskunden.',
+      w2_h:'Qualitätssicherung', w2_p:'Jedes Gebrauchtgerät wird vor dem Versand geprüft und bewertet.',
+      w3_h:'Zuverlässige Lieferkette', w3_p:'Konstanter Bestand in allen Kategorien. Pünktliche Lieferung in jedem Volumen.',
+      w4_h:'Vertrauenswürdiges Unternehmen', w4_p:'In Schweden registriert mit MwSt.-Konformität. Wir begrüßen Privat- und Geschäftskunden.',
+      w5_h:'Flexibel für Alle', w5_p:'Von einem Gerät für den Privatgebrauch bis zu Hunderten für ein Unternehmen — keine Hürden.',
+      w6_h:'Europäische Reichweite', w6_p:'In Schweden innerhalb der EU ansässig, bedienen wir Kunden in ganz Europa.',
+      contact_tag:'Kontakt Aufnehmen', contact_h:'Wir Sind<br /><em style="font-style:normal;color:var(--cyan)">Für Sie Da</em>',
+      contact_p:'Ob Privatperson oder Unternehmen — senden Sie uns eine Nachricht.',
+      ci_co:'Unternehmen', ci_addr:'Adresse', ci_email:'E-Mail', ci_vat:'MwSt.-Nummer',
+      form_title:'Nachricht Senden', f_name:'Vollständiger Name *', f_phone:'Telefonnummer', f_email:'E-Mail-Adresse *',
+      f_type:'Ich bin *', f_type_ind:'Privatperson', f_type_biz:'Unternehmen',
+      f_msg:'Nachricht *', f_send:'Nachricht Senden →', f_note:'Wir antworten in der Regel innerhalb von 1 Werktag.',
+      f_success:'✓ Nachricht gesendet! Wir melden uns in Kürze.',
+      footer_desc:'Anbieter von Mobiltelefonen, Laptops und Spielkonsolen — neu und gebraucht. Offen für Privatpersonen und Unternehmen in ganz Europa.',
+      footer_nav:'Navigation', footer_contact:'Kontakt', footer_copy:'© 2025 Mobile Bay AB. Alle Rechte vorbehalten.'
+    },
+    fr: {
+      nav_about:'À Propos', nav_products:'Produits', nav_why:'Pourquoi Nous', nav_contact:'Contact', nav_cta:'Nous Contacter',
+      hero_pill:'Pour Particuliers & Entreprises',
+      hero_h1:'Votre Fournisseur<br /><em>Tech de Confiance</em><br />en Suède',
+      hero_desc:'Mobile Bay AB fournit des téléphones mobiles, ordinateurs portables et consoles de jeux neufs et d\'occasion — aux particuliers et aux entreprises, à des prix compétitifs.',
+      hero_cta:'Nous Contacter', hero_products:'Voir les Produits',
+      panel_title:'Catalogue Tech Complet', panel_sub:'Téléphones · Portables · Consoles',
+      badge_new:'Neuf', badge_used:'Occasion', badge_who:'Tous les Clients', badge_eu:'Basé UE',
+      float1_lbl:'Nos Clients', float1_val:'Tout le Monde', float2_lbl:'Qualité',
+      trust1_h:'Enregistré TVA', trust1_s:'SE559342735301',
+      trust2_h:'Stock Neuf & Occasion', trust2_s:'Toutes catégories disponibles',
+      trust3_h:'Particuliers Bienvenus', trust3_s:'Sans minimum de commande',
+      trust4_h:'Commandes Entreprises', trust4_s:'Approvisionnement en gros',
+      about_tag:'À Propos de Mobile Bay AB',
+      about_h2:'Tech pour <em>Tous</em> —<br />Particuliers & Entreprises',
+      about_p1:'Mobile Bay AB est un fournisseur suédois d\'électronique grand public au service des particuliers et des entreprises. Qu\'il s\'agisse d\'un seul appareil ou d\'une grande commande en gros, nous avons le stock.',
+      about_p2:'Notre catalogue comprend des appareils neufs des principaux fabricants et des appareils d\'occasion soigneusement vérifiés.',
+      stat1:'Acheteurs Privés', stat2:'Commandes Entreprises', stat3:'& Stock Occasion', stat4:'TVA Enregistrée',
+      ap_h3:'Un Fournisseur Fiable pour Tous',
+      ap_p:'Basée à Göteborg, Suède, Mobile Bay AB opère avec un enregistrement TVA complet et des pratiques commerciales transparentes.',
+      cl1:'TVA UE enregistrée (SE559342735301)', cl2:'Ouvert aux particuliers et aux entreprises',
+      cl3:'Stock occasion contrôlé', cl4:'Commandes unitaires et en gros', cl5:'Traitement rapide et fiable',
+      prod_tag:'Produits & Services', prod_h2:'Ce que Nous <em>Proposons</em>',
+      prod_sub:'Électronique grand public premium pour particuliers et entreprises.',
+      p1_h:'Téléphones Mobiles', p1_p:'Smartphones de toutes les grandes marques — neufs et d\'occasion. Un appareil ou cent, nous pouvons aider.',
+      p1_t1:'Neuf', p1_t2:'Occasion', p1_t3:'Toutes Marques',
+      p2_h:'Ordinateurs Portables', p2_p:'Portables grand public et professionnels. Neufs et reconditionnés — idéaux pour usage personnel, étudiants, startups ou flottes.',
+      p2_t1:'Stock Neuf', p2_t2:'Reconditionné', p2_t3:'Unitaire & Gros',
+      p3_h:'Consoles de Jeux', p3_p:'PlayStation 5, Xbox, Nintendo Switch et plus. Pour les joueurs individuels ou les entreprises.',
+      p4_h:'Commandes Flexibles — Unités Individuelles à Gros Volumes',
+      p4_p:'Mobile Bay AB sert tout le monde, des particuliers aux entreprises avec de grandes commandes en gros.',
+      p4_t1:'Sans Minimum (Particuliers)', p4_t2:'Remises Gros (Entreprises)', p4_t3:'Conforme UE', p4_t4:'Lots Mixtes',
+      why_tag:'Pourquoi Nous Choisir', why_h2:'L\'Avantage <em>Mobile Bay AB</em>',
+      why_sub:'Au-delà du simple approvisionnement. Notre engagement envers la qualité et le service nous distingue.',
+      w1_h:'Prix Compétitifs', w1_p:'Nos relations directes permettent des prix compétitifs pour particuliers et entreprises.',
+      w2_h:'Assurance Qualité', w2_p:'Chaque appareil d\'occasion est vérifié avant expédition.',
+      w3_h:'Chaîne d\'Approvisionnement Fiable', w3_p:'Stock constant dans toutes les catégories. Livraison ponctuelle à tout volume.',
+      w4_h:'Entreprise de Confiance', w4_p:'Enregistrée en Suède avec conformité TVA. Nous accueillons particuliers et partenaires commerciaux.',
+      w5_h:'Flexible pour Tous', w5_p:'D\'un appareil personnel à des centaines pour une entreprise — sans barrières.',
+      w6_h:'Couverture Européenne', w6_p:'Basée en Suède au sein de l\'UE, au service des clients à travers l\'Europe.',
+      contact_tag:'Nous Contacter', contact_h:'Nous Sommes<br /><em style="font-style:normal;color:var(--cyan)">Là pour Vous</em>',
+      contact_p:'Que vous soyez un particulier ou une entreprise — envoyez-nous un message.',
+      ci_co:'Entreprise', ci_addr:'Adresse', ci_email:'E-mail', ci_vat:'Numéro TVA',
+      form_title:'Envoyer un Message', f_name:'Nom Complet *', f_phone:'Téléphone', f_email:'Adresse E-mail *',
+      f_type:'Je suis *', f_type_ind:'Particulier', f_type_biz:'Entreprise',
+      f_msg:'Message *', f_send:'Envoyer le Message →', f_note:'Nous répondons généralement en 1 jour ouvrable.',
+      f_success:'✓ Message envoyé ! Nous vous contacterons bientôt.',
+      footer_desc:'Fournisseur de téléphones, portables et consoles — neufs et d\'occasion. Ouvert aux particuliers et entreprises à travers l\'Europe.',
+      footer_nav:'Navigation', footer_contact:'Contact', footer_copy:'© 2025 Mobile Bay AB. Tous droits réservés.'
+    }
+  };
+
+  let currentLang = 'en';
+
+  function setLang(lang) {
+    currentLang = lang;
+    const t = T[lang];
+    document.querySelectorAll('[data-i]').forEach(el => {
+      const key = el.getAttribute('data-i');
+      if (t[key] !== undefined) el.innerHTML = t[key];
+    });
+    // update html lang attr
+    document.documentElement.lang = lang;
+    // highlight active button
+    document.querySelectorAll('.lang-btn').forEach(b => {
+      b.classList.toggle('active', b.textContent.toLowerCase() === lang);
+    });
+  }
+
+  /* ── MOBILE MENU ── */
+  function toggleMenu() {
+    document.getElementById('hbg').classList.toggle('open');
+    document.getElementById('mobMenu').classList.toggle('open');
+  }
+  function closeMob() {
+    document.getElementById('hbg').classList.remove('open');
+    document.getElementById('mobMenu').classList.remove('open');
+  }
+
+  /* ── SCROLL REVEAL ── */
+  const ro = new IntersectionObserver(entries => {
+    entries.forEach((e,i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('vis'), i * 60);
+        ro.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+  /* stagger card siblings */
+  document.querySelectorAll('.prod-grid .prod-card, .why-grid .why-card').forEach((el,i) => {
+    el.style.transitionDelay = (i % 3) * 0.08 + 's';
+  });
+
+  /* ── FORM ── */
+  function sendForm(e) {
+    e.preventDefault();
+    const btn = document.querySelector('.btn-send');
+    const t = T[currentLang];
+    btn.textContent = '...';
+    btn.disabled = true;
+    setTimeout(() => {
+      document.getElementById('successMsg').style.display = 'block';
+      document.getElementById('contactForm').reset();
+      btn.textContent = t.f_send;
+      btn.disabled = false;
+    }, 900);
+  }
+</script>
+</body>
+</html>
