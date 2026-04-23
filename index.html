@@ -38,7 +38,6 @@
       overflow-x: hidden;
     }
 
-    /* subtle grid overlay */
     body::before {
       content: '';
       position: fixed; inset: 0; z-index: 0; pointer-events: none;
@@ -51,7 +50,6 @@
     a { color: inherit; text-decoration: none; }
     img { display: block; max-width: 100%; }
 
-    /* ── LAYOUT ── */
     .container {
       max-width: 1180px;
       margin: 0 auto;
@@ -60,13 +58,11 @@
     }
     .section-pad { padding: 110px 0; }
 
-    /* ── GLOW ── */
     .glow {
       position: absolute; border-radius: 50%;
       filter: blur(110px); pointer-events: none; z-index: 0;
     }
 
-    /* ── TYPOGRAPHY ── */
     h1,h2,h3,h4 { font-family: var(--hd); line-height: 1.05; letter-spacing: 0.01em; }
     .tag {
       display: inline-block;
@@ -77,7 +73,6 @@
     }
     .tag::before { content: '⬡ '; font-size: 9px; opacity: 0.7; }
 
-    /* ── TOP BAR (language + tagline) ── */
     .topbar {
       background: var(--surf);
       border-bottom: 1px solid var(--rim);
@@ -89,7 +84,6 @@
     .topbar-left { display: flex; gap: 6px; align-items: center; }
     .topbar-left span { color: var(--cyan); font-weight: 600; font-size: 0.75rem; }
 
-    /* Language switcher */
     .lang-switcher { display: flex; gap: 4px; }
     .lang-btn {
       background: none; border: 1px solid var(--rim);
@@ -106,7 +100,6 @@
       color: var(--white);
     }
 
-    /* ── NAVBAR ── */
     nav {
       position: sticky; top: 0; z-index: 100;
       background: rgba(4,10,22,0.88);
@@ -119,11 +112,9 @@
       height: 76px;
     }
 
-    /* BRAND — big name */
     .nav-brand {
       display: flex; align-items: center; gap: 16px;
     }
-    /* SVG icon */
     .brand-icon {
       flex-shrink: 0;
       width: 46px; height: 46px;
@@ -167,7 +158,6 @@
       box-shadow: 0 10px 32px rgba(21,94,240,0.5);
     }
 
-    /* hamburger */
     .hamburger {
       display: none; flex-direction: column; gap: 5px;
       cursor: pointer; padding: 6px;
@@ -194,7 +184,6 @@
     .mobile-menu .nav-cta { text-align: center; margin-top: 6px; }
     .mobile-lang { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
 
-    /* ── HERO ── */
     #hero {
       position: relative; overflow: hidden;
       padding: 120px 0 100px;
@@ -284,7 +273,6 @@
       border-color: rgba(255,255,255,0.3); color: var(--white); transform: translateY(-2px);
     }
 
-    /* hero visual */
     .hero-visual { position: relative; }
     .hero-panel {
       background: var(--card);
@@ -335,13 +323,11 @@
     .hf-value.blue { color: var(--blue2); }
     .hf-value.cyan { color: var(--cyan); }
 
-    /* float animation */
     .hero-float-1 { animation: floatA 6s ease-in-out infinite; }
     .hero-float-2 { animation: floatB 8s 1s ease-in-out infinite; }
     @keyframes floatA { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-9px)} }
     @keyframes floatB { 0%,100%{transform:translateY(0)} 50%{transform:translateY(8px)} }
 
-    /* hero fade-in */
     .hero-content > * { animation: fadeUp 0.7s ease both; }
     .hero-content > *:nth-child(1) { animation-delay: 0.05s; }
     .hero-content > *:nth-child(2) { animation-delay: 0.15s; }
@@ -353,7 +339,6 @@
       to   { opacity: 1; transform: none; }
     }
 
-    /* ── TRUST STRIP ── */
     .trust-strip {
       background: var(--surf);
       border-top: 1px solid var(--rim);
@@ -378,7 +363,6 @@
       font-size: 1rem;
     }
 
-    /* ── SECTION HEADER ── */
     .section-header { text-align: center; margin-bottom: 68px; }
     .section-header h2 {
       font-size: clamp(2.2rem, 4vw, 3.4rem);
@@ -392,14 +376,12 @@
       border-radius: 2px; margin: 18px auto 0;
     }
 
-    /* reveal */
     .reveal {
       opacity: 0; transform: translateY(24px);
       transition: opacity 0.6s ease, transform 0.6s ease;
     }
     .reveal.vis { opacity: 1; transform: none; }
 
-    /* ── ABOUT ── */
     #about { background: var(--deep); position: relative; }
     #about .glow {
       width: 550px; height: 550px;
@@ -459,7 +441,6 @@
       font-size: 0.68rem; color: var(--cyan); flex-shrink: 0;
     }
 
-    /* ── PRODUCTS ── */
     #products { background: var(--ink); }
     .prod-grid {
       display: grid; grid-template-columns: repeat(3,1fr);
@@ -505,7 +486,6 @@
     }
     .prod-wide .prod-icon { margin-bottom: 0; }
 
-    /* ── WHY ── */
     #why { background: var(--deep); position: relative; }
     #why .glow {
       width: 500px; height: 500px;
@@ -531,7 +511,6 @@
     .why-body h3 { font-family: var(--hd); font-size: 1.15rem; font-weight: 700; text-transform: uppercase; margin-bottom: 8px; }
     .why-body p { color: var(--muted); font-size: 0.91rem; line-height: 1.78; }
 
-    /* ── CONTACT ── */
     #contact { background: var(--ink); position: relative; }
     #contact .glow {
       width: 650px; height: 650px;
@@ -562,7 +541,6 @@
     .cinfo-val a { color: var(--blue2); transition: color 0.2s; }
     .cinfo-val a:hover { color: var(--cyan); }
 
-    /* form */
     .form-wrap {
       background: var(--card); border: 1px solid var(--rim);
       border-radius: 20px; padding: 44px 40px;
@@ -606,6 +584,7 @@
       box-shadow: 0 8px 24px rgba(21,94,240,0.32); margin-top: 4px;
     }
     .btn-send:hover { background: var(--blue2); transform: translateY(-2px); box-shadow: 0 14px 34px rgba(21,94,240,0.48); }
+    .btn-send:disabled { opacity: 0.8; cursor: not-allowed; transform: none; }
     .form-note { text-align: center; font-size: 0.76rem; color: var(--muted); margin-top: 14px; }
     .success-msg {
       display: none; background: rgba(0,180,100,0.1);
@@ -613,8 +592,13 @@
       padding: 14px 18px; color: #4dffad;
       font-size: 0.92rem; text-align: center; margin-top: 14px;
     }
+    .error-msg {
+      display: none; background: rgba(255,70,70,0.10);
+      border: 1px solid rgba(255,70,70,0.30); border-radius: 10px;
+      padding: 14px 18px; color: #ff9c9c;
+      font-size: 0.92rem; text-align: center; margin-top: 14px;
+    }
 
-    /* ── FOOTER ── */
     footer {
       background: var(--surf);
       border-top: 1px solid var(--rim);
@@ -659,7 +643,6 @@
       border: 1px solid var(--rim); padding: 4px 14px; border-radius: 100px;
     }
 
-    /* ── RESPONSIVE ── */
     @media (max-width: 960px) {
       .nav-links, .nav-cta.d { display: none; }
       .hamburger { display: flex; }
@@ -687,7 +670,6 @@
 </head>
 <body>
 
-<!-- ─────────────────────── TOP BAR ─────────────────────── -->
 <div class="topbar">
   <div class="topbar-left">
     <span>📍</span>
@@ -702,12 +684,10 @@
   </div>
 </div>
 
-<!-- ─────────────────────── NAV ─────────────────────── -->
 <nav>
   <div class="nav-inner">
     <a href="#hero" class="nav-brand">
       <div class="brand-icon">
-        <!-- Signal wave icon -->
         <svg viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M4 13C4 8.03 8.03 4 13 4C17.97 4 22 8.03 22 13" stroke="#00CFFF" stroke-width="2" stroke-linecap="round" fill="none"/>
           <path d="M7 13C7 9.69 9.69 7 13 7C16.31 7 19 9.69 19 13" stroke="white" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.75"/>
@@ -732,7 +712,6 @@
   </div>
 </nav>
 
-<!-- mobile menu -->
 <div class="mobile-menu" id="mobMenu">
   <a href="#about" onclick="closeMob()" data-i="nav_about">About</a>
   <a href="#products" onclick="closeMob()" data-i="nav_products">Products</a>
@@ -747,7 +726,6 @@
   </div>
 </div>
 
-<!-- ─────────────────────── HERO ─────────────────────── -->
 <section id="hero">
   <div class="glow"></div>
   <div class="glow"></div>
@@ -795,7 +773,6 @@
   </div>
 </section>
 
-<!-- ─────────────────────── TRUST STRIP ─────────────────────── -->
 <div class="trust-strip">
   <div class="trust-inner">
     <div class="trust-item">
@@ -817,7 +794,6 @@
   </div>
 </div>
 
-<!-- ─────────────────────── ABOUT ─────────────────────── -->
 <section id="about" class="section-pad">
   <div class="glow"></div>
   <div class="container">
@@ -865,7 +841,6 @@
   </div>
 </section>
 
-<!-- ─────────────────────── PRODUCTS ─────────────────────── -->
 <section id="products" class="section-pad">
   <div class="container">
     <div class="section-header reveal">
@@ -922,7 +897,6 @@
   </div>
 </section>
 
-<!-- ─────────────────────── WHY ─────────────────────── -->
 <section id="why" class="section-pad">
   <div class="glow"></div>
   <div class="container">
@@ -979,7 +953,6 @@
   </div>
 </section>
 
-<!-- ─────────────────────── CONTACT ─────────────────────── -->
 <section id="contact" class="section-pad">
   <div class="glow"></div>
   <div class="container">
@@ -1024,43 +997,50 @@
 
       <div class="form-wrap reveal">
         <div class="form-title" data-i="form_title">Send a Message</div>
-        <form id="contactForm" onsubmit="sendForm(event)">
+
+        <form id="contactForm" action="https://formspree.io/f/xreroane" method="POST">
           <div class="form-row">
             <div class="fgroup">
-              <label data-i="f_name">Full Name *</label>
-              <input type="text" placeholder="John Smith" required />
+              <label for="full_name" data-i="f_name">Full Name *</label>
+              <input id="full_name" type="text" name="full_name" placeholder="John Smith" required />
             </div>
             <div class="fgroup">
-              <label data-i="f_phone">Phone Number</label>
-              <input type="tel" placeholder="+46 70 000 0000" />
+              <label for="phone_number" data-i="f_phone">Phone Number</label>
+              <input id="phone_number" type="tel" name="phone_number" placeholder="+46 70 000 0000" />
             </div>
           </div>
+
           <div class="fgroup">
-            <label data-i="f_email">Email Address *</label>
-            <input type="email" placeholder="your@email.com" required />
+            <label for="email_address" data-i="f_email">Email Address *</label>
+            <input id="email_address" type="email" name="email" placeholder="your@email.com" required />
           </div>
+
           <div class="fgroup">
-            <label data-i="f_type">I am a *</label>
-            <select required>
+            <label for="customer_type" data-i="f_type">I am a *</label>
+            <select id="customer_type" name="customer_type" required>
               <option value="" disabled selected></option>
               <option data-i="f_type_ind" value="individual">Private Individual</option>
               <option data-i="f_type_biz" value="business">Business / Company</option>
             </select>
           </div>
+
           <div class="fgroup">
-            <label data-i="f_msg">Message *</label>
-            <textarea placeholder="Tell us what you're looking for — product, quantity, or any questions..." required></textarea>
+            <label for="message" data-i="f_msg">Message *</label>
+            <textarea id="message" name="message" placeholder="Tell us what you're looking for — product, quantity, or any questions..." required></textarea>
           </div>
-          <button type="submit" class="btn-send" data-i="f_send">Send Message →</button>
+
+          <input type="hidden" name="_subject" value="New enquiry from Mobile Bay AB website" />
+
+          <button type="submit" class="btn-send" id="submitBtn" data-i="f_send">Send Message →</button>
           <div class="form-note" data-i="f_note">We typically respond within 1 business day.</div>
           <div class="success-msg" id="successMsg" data-i="f_success">✓ Message sent! We'll be in touch shortly.</div>
+          <div class="error-msg" id="errorMsg">Something went wrong. Please try again or email us directly at info@mobilebayab.com.</div>
         </form>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ─────────────────────── FOOTER ─────────────────────── -->
 <footer>
   <div class="container">
     <div class="footer-grid">
@@ -1103,9 +1083,7 @@
   </div>
 </footer>
 
-<!-- ─────────────────────── SCRIPTS ─────────────────────── -->
 <script>
-  /* ── TRANSLATIONS ── */
   const T = {
     en: {
       nav_about:'About', nav_products:'Products', nav_why:'Why Us', nav_contact:'Contact', nav_cta:'Get in Touch',
@@ -1318,55 +1296,74 @@
       const key = el.getAttribute('data-i');
       if (t[key] !== undefined) el.innerHTML = t[key];
     });
-    // update html lang attr
     document.documentElement.lang = lang;
-    // highlight active button
     document.querySelectorAll('.lang-btn').forEach(b => {
       b.classList.toggle('active', b.textContent.toLowerCase() === lang);
     });
   }
 
-  /* ── MOBILE MENU ── */
   function toggleMenu() {
     document.getElementById('hbg').classList.toggle('open');
     document.getElementById('mobMenu').classList.toggle('open');
   }
+
   function closeMob() {
     document.getElementById('hbg').classList.remove('open');
     document.getElementById('mobMenu').classList.remove('open');
   }
 
-  /* ── SCROLL REVEAL ── */
   const ro = new IntersectionObserver(entries => {
-    entries.forEach((e,i) => {
+    entries.forEach((e, i) => {
       if (e.isIntersecting) {
         setTimeout(() => e.target.classList.add('vis'), i * 60);
         ro.unobserve(e.target);
       }
     });
   }, { threshold: 0.1 });
+
   document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
 
-  /* stagger card siblings */
-  document.querySelectorAll('.prod-grid .prod-card, .why-grid .why-card').forEach((el,i) => {
+  document.querySelectorAll('.prod-grid .prod-card, .why-grid .why-card').forEach((el, i) => {
     el.style.transitionDelay = (i % 3) * 0.08 + 's';
   });
 
-  /* ── FORM ── */
-  function sendForm(e) {
+  const contactForm = document.getElementById('contactForm');
+  const submitBtn = document.getElementById('submitBtn');
+  const successMsg = document.getElementById('successMsg');
+  const errorMsg = document.getElementById('errorMsg');
+
+  contactForm.addEventListener('submit', async function (e) {
     e.preventDefault();
-    const btn = document.querySelector('.btn-send');
-    const t = T[currentLang];
-    btn.textContent = '...';
-    btn.disabled = true;
-    setTimeout(() => {
-      document.getElementById('successMsg').style.display = 'block';
-      document.getElementById('contactForm').reset();
-      btn.textContent = t.f_send;
-      btn.disabled = false;
-    }, 900);
-  }
- 
+
+    successMsg.style.display = 'none';
+    errorMsg.style.display = 'none';
+
+    const originalBtnText = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending...';
+
+    try {
+      const response = await fetch(contactForm.action, {
+        method: 'POST',
+        body: new FormData(contactForm),
+        headers: {
+          'Accept': 'application/json'
+        }
+      });
+
+      if (response.ok) {
+        contactForm.reset();
+        successMsg.style.display = 'block';
+      } else {
+        errorMsg.style.display = 'block';
+      }
+    } catch (error) {
+      errorMsg.style.display = 'block';
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalBtnText;
+    }
+  });
 </script>
 </body>
 </html>
